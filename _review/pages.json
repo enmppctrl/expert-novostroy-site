@@ -1,8 +1,18 @@
 {
   "project": "Эксперт Новострой",
-  "updated": "2026-11-27",
+  "updated": "2026-12-18",
   "architectureSource": "Expert_Novostroy_МАСТЕР_ТЗ_САЙТА_FINAL_2026-10-06.xlsx",
   "pages": [
+    {
+      "title": "Спасибо",
+      "url": "/thanks.php",
+      "type": "Confirmation",
+      "parent": "/",
+      "updated": "2026-12-18",
+      "currentUrl": "/thanks.php",
+      "preview": "thanks/thanks.html",
+      "status": "review"
+    },
     {
       "title": "Главная",
       "url": "/",
