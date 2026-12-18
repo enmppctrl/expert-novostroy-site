@@ -36,7 +36,7 @@
       items.push({ label: p.label, detail: area * p.rate < p.min ? 'Минимальная стоимость' : p.rate + ' ₽/м²', price: areaPrice(area, p.rate, p.min) });
     }
     if (storage) items.push({ label: 'Приёмка кладовой или машиноместа', price: 3000 });
-    if (remote && type === 'standard') items.push({ label: 'Дистанционный формат', price: 20000 });
+    if (remote) items.push({ label: 'Дистанционный формат', price: 20000 });
     return { items, total: Math.round(items.reduce((sum, item) => sum + item.price, 0) * 100) / 100 };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { calculate, thermalPrice };
@@ -63,8 +63,6 @@
   };
   function update() {
     const type = root.querySelector('input[name="calc-type"]:checked').value;
-    remote.disabled = type !== 'standard';
-    if (remote.disabled) remote.checked = false;
     if (type !== previousType) {
       photo.checked = measurement.checked = type !== 'renovation';
       photo.disabled = measurement.disabled = true;

@@ -69,7 +69,12 @@
   font: inherit;
   color: #303b49;
 }
-.en-calculator #calc-area { width: 120px; }
+.en-calculator #calc-area {
+  width: 120px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
 .en-calculator #calc-slider {
   flex: 1;
   min-width: 0;
