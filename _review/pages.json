@@ -18,7 +18,7 @@
       "url": "/",
       "type": "Home",
       "parent": null,
-      "updated": "2026-11-27",
+      "updated": "2026-12-18",
       "zone": "Core",
       "role": "Brand + router",
       "header": "LOGO",
@@ -17480,6 +17480,16 @@
       "parent": "/uslugi/priemka-kvartiry/",
       "currentUrl": "/priemka-kvartiry-nizhniy-novgorod/",
       "preview": null
+    },
+    {
+      "title": "Конфиденциальность звонков и контактов клиентов",
+      "url": "/baza-znaniy/privatnost-zvonkov/",
+      "type": "Knowledge",
+      "parent": "/baza-znaniy/",
+      "updated": "2026-12-18",
+      "currentUrl": "/baza-znaniy/privatnost-zvonkov/",
+      "preview": "baza-znaniy/privatnost-zvonkov/privatnost-zvonkov.html",
+      "status": "review"
     }
   ]
 }

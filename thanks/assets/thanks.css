@@ -12,7 +12,7 @@ body { margin: 0; background: #f4f8fb; color: #303b49; font-family: Montserrat, 
 .thanks-button:hover { background: #f29a19; }
 .thanks-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .thanks-photo { min-height: 410px; position: relative; background: #e4e6e3; }
-.thanks-photo img { display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+.thanks-photo img { display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 53% center; }
 .thanks-next { margin: 30px 0 0; padding: 30px 34px; background: #fff; border: 1px solid #dce8f0; border-radius: 26px; }
 .thanks-next h2 { margin: 0 0 20px; color: #303b49; font-size: 32px; line-height: 1.12; letter-spacing: -.03em; }
 .thanks-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }

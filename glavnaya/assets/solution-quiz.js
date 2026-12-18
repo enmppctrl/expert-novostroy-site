@@ -2,156 +2,86 @@
   const dialog = document.getElementById('solutionQuiz');
   const form = document.getElementById('solutionQuizForm');
   if (!dialog || !form) return;
-
   const steps = [...dialog.querySelectorAll('[data-quiz-step]')];
-  const progressSteps = [...dialog.querySelectorAll('[data-quiz-progress-step]')];
-  const choices = [...dialog.querySelectorAll('input[name="scenario"]')];
-  const branches = [...dialog.querySelectorAll('[data-quiz-branch]')];
-  const backButton = dialog.querySelector('#quizBack');
-  const nextButton = dialog.querySelector('#quizNext');
-  const submitButton = dialog.querySelector('#quizSubmit');
-  const progressFill = dialog.querySelector('#quizProgressFill');
-  const stepCounter = dialog.querySelector('#quizStepCounter');
-  const stepName = dialog.querySelector('#quizStepName');
-  const followupHeading = dialog.querySelector('#quizFollowupQuestion');
-  const selectedScenarioLabel = dialog.querySelector('#quizSelectedScenario');
-  const choiceError = dialog.querySelector('#quizChoiceError');
-  const sendStatus = dialog.querySelector('#quizSendStatus');
-  let currentStep = 1;
-
-  const stepNames = ['Ситуация', 'Детали', 'Контакты'];
-  const followupQuestions = {
-    delay: 'Уточним срок передачи квартиры',
-    invited: 'Уточним дату приёмки',
-    remote: 'Уточним детали дистанционной приёмки',
-    defects: 'Уточним, какие недостатки не устраняют',
-    expertise: 'Уточним задачу строительной экспертизы',
-    court: 'Уточним предмет и этап спора'
-  };
-
-  function selectedChoice() {
-    return choices.find(choice => choice.checked) || null;
-  }
-
-  function updateChoiceStyles() {
-    choices.forEach(choice => {
-      choice.closest('.quiz-option').classList.toggle('is-selected', choice.checked);
+  const choices = [...form.querySelectorAll('[name="scenario"]')];
+  const fields = [...form.querySelectorAll('[data-quiz-branch]')];
+  const parts = [...dialog.querySelectorAll('.quiz-ring-part')];
+  const ring = dialog.querySelector('.quiz-ring');
+  const back = dialog.querySelector('#quizBack');
+  const next = dialog.querySelector('#quizNext');
+  const submit = dialog.querySelector('#quizSubmit');
+  const error = dialog.querySelector('#quizChoiceError');
+  const status = dialog.querySelector('#quizSendStatus');
+  let step = 1;
+  const selected = () => choices.find(choice => choice.checked);
+  function show(number) {
+    step = number;
+    steps.forEach((section, index) => {
+      section.hidden = index !== number - 1;
+      section.classList.toggle('is-active', index === number - 1);
     });
-    if (selectedChoice()) choiceError.hidden = true;
-  }
-
-  function activateBranch() {
-    const choice = selectedChoice();
-    if (!choice) return;
-    followupHeading.textContent = followupQuestions[choice.value];
-    branches.forEach(branch => {
-      const active = branch.dataset.quizBranch === choice.value;
-      branch.hidden = !active;
-      branch.querySelectorAll('input, select, textarea').forEach(control => {
-        control.disabled = !active;
-      });
+    parts.forEach((part, index) => part.classList.toggle('is-filled', index < number));
+    ring.setAttribute('aria-valuenow', String(number));
+    const choice = selected();
+    fields.forEach(field => {
+      const active = !!choice && field.dataset.quizBranch.split(' ').includes(choice.value);
+      field.hidden = !active;
+      field.querySelectorAll('input,select').forEach(input => { input.disabled = !active; });
     });
-  }
-
-  function updateSummary() {
-    const choice = selectedChoice();
-    selectedScenarioLabel.textContent = choice
-      ? choice.closest('.quiz-option').querySelector('.quiz-option-copy').textContent.trim()
-      : '';
-  }
-
-  function showStep(number) {
-    currentStep = number;
-    steps.forEach(step => {
-      const active = Number(step.dataset.quizStep) === number;
-      step.hidden = !active;
-      step.classList.toggle('is-active', active);
-    });
-    progressSteps.forEach(item => {
-      const itemNumber = Number(item.dataset.quizProgressStep);
-      const current = itemNumber === number;
-      item.classList.toggle('is-current', current);
-      item.classList.toggle('is-complete', itemNumber < number);
-      if (current) item.setAttribute('aria-current', 'step');
-      else item.removeAttribute('aria-current');
-    });
-    progressFill.style.width = `${((number - 1) / 2) * 100}%`;
-    stepCounter.textContent = `Шаг ${number} из 3`;
-    stepName.textContent = stepNames[number - 1];
-    dialog.querySelector('.quiz-progress').setAttribute('aria-label', `Шаг ${number} из 3`);
-    backButton.hidden = number === 1;
-    nextButton.hidden = number === 3;
-    submitButton.hidden = number !== 3;
-    if (number === 2) activateBranch();
-    if (number === 3) updateSummary();
-    const heading = steps[number - 1].querySelector('h3');
-    if (heading && dialog.open) heading.focus({ preventScroll: true });
+    if (number === 3 && choice) {
+      dialog.querySelector('#quizSelectedScenario').textContent = choice.closest('.quiz-option').querySelector('.quiz-option-copy').textContent;
+    }
+    back.hidden = number === 1;
+    next.hidden = number === 3;
+    submit.hidden = number !== 3;
+    if (dialog.open) steps[number - 1].querySelector('h3').focus({ preventScroll: true });
     dialog.querySelector('.solution-quiz-panel').scrollTop = 0;
   }
-
-  function resetQuiz() {
+  function reset() {
     form.reset();
-    sendStatus.replaceChildren();
-    choiceError.hidden = true;
-    updateChoiceStyles();
-    branches.forEach(branch => {
-      branch.hidden = true;
-      branch.querySelectorAll('input, select, textarea').forEach(control => {
-        control.disabled = true;
-      });
-    });
-    showStep(1);
+    status.textContent = '';
+    error.hidden = true;
+    choices.forEach(choice => choice.closest('.quiz-option').classList.remove('is-selected'));
+    show(1);
   }
-
-  document.querySelectorAll('[data-open-solution-quiz]').forEach(opener => {
-    opener.addEventListener('click', event => {
-      event.preventDefault();
-      resetQuiz();
-      dialog.showModal();
-      const firstChoice = choices[0];
-      if (firstChoice) firstChoice.focus({ preventScroll: true });
-    });
-  });
-
-  dialog.querySelector('[data-quiz-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', resetQuiz);
-
-  choices.forEach(choice => choice.addEventListener('change', updateChoiceStyles));
-
-  nextButton.addEventListener('click', () => {
-    if (currentStep === 1 && !selectedChoice()) {
-      choiceError.hidden = false;
-      choices[0].focus();
-      return;
-    }
-    showStep(Math.min(3, currentStep + 1));
-  });
-
-  backButton.addEventListener('click', () => showStep(Math.max(1, currentStep - 1)));
-
-  form.addEventListener('submit', event => {
+  choices.forEach(choice => choice.addEventListener('change', () => {
+    choices.forEach(item => item.closest('.quiz-option').classList.toggle('is-selected', item.checked));
+    error.hidden = true;
+  }));
+  document.querySelectorAll('[data-open-solution-quiz]').forEach(opener => opener.addEventListener('click', event => {
     event.preventDefault();
-    if (currentStep !== 3) {
-      if (currentStep === 1 && !selectedChoice()) {
-        choiceError.hidden = false;
-        choices[0].focus();
-        return;
-      }
-      showStep(Math.min(3, currentStep + 1));
-      return;
+    reset();
+    dialog.showModal();
+    choices[0].focus({ preventScroll: true });
+  }));
+  dialog.querySelector('[data-quiz-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', reset);
+  function advance() {
+    if (step === 1 && !selected()) { error.hidden = false; choices[0].focus(); return; }
+    if (step === 2) {
+      const invalid = [...steps[1].querySelectorAll('input,select')].find(input => !input.disabled && !input.checkValidity());
+      if (invalid) { invalid.reportValidity(); return; }
     }
-    if (!form.reportValidity()) return;
-    sendStatus.replaceChildren(
-      document.createTextNode('Чтобы оставить заявку, позвоните нам: ')
-    );
-    const phone = document.createElement('a');
-    phone.href = 'tel:+74951528580';
-    phone.textContent = '+7 (495) 152-85-80';
-    sendStatus.append(phone);
+    show(Math.min(3, step + 1));
+  }
+  next.addEventListener('click', advance);
+  back.addEventListener('click', () => show(Math.max(1, step - 1)));
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (step < 3) { advance(); return; }
+    if (!form.reportValidity() || submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('Сервис отправки сейчас недоступен.');
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Не удалось отправить заявку.');
+      status.textContent = 'Заявка отправлена. Спасибо за обращение!';
+    } catch (error) {
+      status.textContent = error.message || 'Не удалось отправить заявку.';
+    } finally { submit.disabled = false; }
   });
-
-  resetQuiz();
+  reset();
 })();
