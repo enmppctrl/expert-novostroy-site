@@ -16,9 +16,9 @@
       --review-bg: #e8f3ff;
       --review-border: #76aee0;
       --review-text: #245f96;
-      --ready-bg: #fff2b8;
-      --ready-border: #e4c95c;
-      --ready-text: #5c4a12;
+      --ready-bg: #ffe0e0;
+      --ready-border: #e7a1a1;
+      --ready-text: #853838;
       --approved-bg: #e6f6eb;
       --approved-border: #74c28e;
       --approved-text: #23733d;
@@ -333,7 +333,7 @@
       const options = [
         { value: "all", label: "все страницы" },
         { value: "review", label: "к согласованию" },
-        { value: "ready", label: "готовы к публикации" },
+        { value: "ready", label: "изменения/правки" },
         { value: "published", label: "опубликовано" }
       ];
       document.querySelector("#filters").innerHTML = options.map(option => {

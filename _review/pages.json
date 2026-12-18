@@ -190,7 +190,7 @@
       "url": "/ceny/",
       "type": "Commercial hub",
       "parent": "/",
-      "updated": "2026-11-25",
+      "updated": "2026-12-18",
       "zone": "Commercial",
       "role": "CR support",
       "header": "MAIN",
@@ -198,7 +198,7 @@
       "priority": "P1",
       "currentUrl": "/ceny/",
       "preview": "ceny/ceny.html",
-      "status": "published"
+      "status": "ready"
     },
     {
       "title": "Результаты",
