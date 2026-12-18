@@ -48,6 +48,7 @@ $scenarios = [
     'delay' => 'Задержка передачи по ДДУ',
     'expertise' => 'Строительная экспертиза',
     'court' => 'Спор с застройщиком',
+    'other' => 'Другая ситуация',
 ];
 $scenario = $scenarios[field('scenario', 30)] ?? '';
 $body = "Имя: " . $name . "\nТелефон: " . $phone

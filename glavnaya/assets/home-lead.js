@@ -3,6 +3,17 @@
   if (!form) return;
   const button = form.querySelector('button[type="submit"]');
   const status = form.querySelector('[role="status"]');
+  const scenario = form.querySelector('[name="scenario"]');
+  const areaField = form.querySelector('#lead-area-field');
+  const area = form.querySelector('[name="area"]');
+  function updateArea() {
+    const show = scenario.value === 'invited';
+    areaField.hidden = !show;
+    area.disabled = !show;
+  }
+  scenario.addEventListener('change', updateArea);
+  form.addEventListener('reset', () => setTimeout(updateArea, 0));
+  updateArea();
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity() || button.disabled) return;

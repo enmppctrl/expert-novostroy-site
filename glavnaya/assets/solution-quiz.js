@@ -52,7 +52,14 @@
     event.preventDefault();
     reset();
     dialog.showModal();
-    choices[0].focus({ preventScroll: true });
+    const preset = choices.find(choice => choice.value === opener.dataset.quizScenario);
+    if (preset) {
+      preset.checked = true;
+      preset.dispatchEvent(new Event('change', { bubbles: true }));
+      show(2);
+    } else {
+      choices[0].focus({ preventScroll: true });
+    }
   }));
   dialog.querySelector('[data-quiz-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
